@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background: #1a1a1a; color: white; font-family: sans-serif; text-align: center; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
+        button { background: #0088cc; border: none; color: white; padding: 15px; border-radius: 10px; font-weight: bold; }
+        .card { background: #2c2c2c; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Sentinel Super App</h1>
+    <div class="card">💰 Баланс: <span id="bal">500</span>💎</div>
+    
+    <div class="grid">
+        <button onclick="sendData('ai')">🤖 Нейросеть</button>
+        <button onclick="sendData('dl')">📥 Скачать</button>
+        <button onclick="sendData('osint')">🕵️ OSINT</button>
+        <button onclick="sendData('games')">🎰 Казино</button>
+        <button onclick="sendData('tools')">🛠 Утилиты</button>
+        <button onclick="sendData('edu')">📚 Обучение</button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Развернуть на весь экран
+
+        function sendData(type) {
+            tg.sendData(type); // Отправляет боту тип нажатой кнопки
+            tg.close();
+        }
+    </script>
+</body>
+</html>
